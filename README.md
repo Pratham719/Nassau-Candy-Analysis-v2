@@ -15,7 +15,7 @@ The project transforms raw operational and sales data into actionable business i
 ## 🚀 Live Dashboard
 
 🔗 Live App:  
-https://candymetrics-dashboard.streamlit.app/
+https://margin-performance-dashboard.streamlit.app/
 
 ---
 ## 💡 Problem → Solution → Impact
