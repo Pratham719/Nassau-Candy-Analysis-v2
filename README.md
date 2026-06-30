@@ -164,7 +164,7 @@ This enables deeper operational understanding across product lines.
 ```bash
 Nassau-Candy-Analysis-v2/
 │
-├── original.py
+├── dashboard.py
 ├── requirements/
 ├── data/
 ├── notebooks/
@@ -191,13 +191,13 @@ cd Nassau-Candy-Analysis-v2
 ## 3️⃣ Install Dependencies
 
 ```bash
-pip install -r requirements/requirements.txt
+pip install -r requirements.txt
 ```
 
 ## 4️⃣ Run Streamlit App
 
 ```bash
-streamlit run original.py
+streamlit run dashboard.py
 ```
 
 ---
