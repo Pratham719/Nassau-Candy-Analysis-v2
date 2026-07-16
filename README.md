@@ -84,4 +84,5 @@ Given more time, I'd add a time-series view of the concentration ratio itself â€
 
 Built by Pratham Rangoonwala, Data Analyst Intern at Unified Mentor, as an independent portfolio project.
 
-[LinkedIn](https://www.linkedin.com/in/pratham-ds/) Â· [Live Dashboard](https://margin-performance-dashboard.streamlit.app/)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/pratham-ds/)
+[![Streamlit](https://img.shields.io/badge/Live_Dashboard-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)](https://margin-performance-dashboard.streamlit.app/)
