@@ -1,95 +1,37 @@
 # ⚡ Nassau Candy Profitability & Margin Performance Analysis
 
-## 📌 Overview
+An interactive BI dashboard analyzing product-line profitability, margin efficiency, and concentration risk for Nassau Candy Distributor, built with Python, Pandas, Streamlit, and Plotly.
 
-An interactive business intelligence dashboard built using Streamlit, Plotly, and Python to analyze product-line profitability, margin efficiency, operational cost structure, and division-level financial performance for Nassau Candy Distributor.
+**Live dashboard:** https://margin-performance-dashboard.streamlit.app/
 
-The project transforms raw operational and sales data into actionable business insights that support:
-- profitability optimization,
-- pricing decisions,
-- margin risk detection,
-- and portfolio rationalization.
+## The Problem
 
----
+Sales volume doesn't equal profitability. Nassau Candy's product catalog spans multiple divisions, but raw revenue numbers alone don't show which products are actually generating profit versus which are consuming margin. I wanted to find out where the real profit concentration was, and how much risk that concentration created.
 
-## 🚀 Live Dashboard
+## What I Found
 
-🔗 Live App:  
-https://margin-performance-dashboard.streamlit.app/
+Working through the full transaction dataset (149K+ records), a clear pattern emerged: **profit is almost entirely concentrated in a single division.** Five products — all from the Chocolate division (the Wonka Bar line) — drive **95.2% of total gross profit** (₹35,912 of ₹37,724), while the remaining products across the Sugar and Other divisions contribute less than 5% combined.
 
----
-## 💡 Problem → Solution → Impact
+The concentration goes deeper than that at the individual product level: **"Wonka Bar - Scrumdiddlyumptious" alone accounts for ~20.9% of total gross profit** — the single largest contributor in the entire catalog. That's a meaningful dependency risk for the business: if that one product line underperforms (pricing pressure, supply issue, demand shift), a fifth of total profit is exposed.
 
-#### ⚠️ Problem
-Sales volume alone did not reflect true profitability. Some high-performing products were reducing overall margins.
+This is the core insight the dashboard is built to surface — not just "what sold," but where the business is structurally dependent on a small number of SKUs. The division-level view confirms it independently: Chocolate generates ₹35,912 of the company's ₹37,724 total gross profit, despite being just one of three divisions in the catalog — Sugar and Other combined contribute the rest.
 
-#### ⚙️ Solution
-Built an interactive BI dashboard to analyze:
-- product-level profitability  
-- division performance  
-- cost vs margin inefficiencies  
-- concentration risk (Pareto analysis)  
+## A Real Technical Problem I Ran Into
 
-#### 📈 Impact
-- Identifies low-margin high-revenue products  
-- Highlights inefficient divisions  
-- Supports pricing and sourcing decisions  
-- Improves profit visibility across portfolio  
+Once I had the profit-contribution numbers per product, the natural next step was a bar chart. But the data itself made that chart unreadable: the 5 chocolate products had profit values in the thousands, while most of the other 10 products contributed less than 1% each. Plotted directly, the chart was 5 tall bars and a row of visually meaningless slivers — the long tail was there, but you couldn't read anything from it.
 
----
+The fix: instead of plotting every product individually, I bucketed any product contributing **less than 1% of total profit** into a single "Other" category, aggregated together, while keeping every product above that threshold visible on its own. This kept the chart honest (nothing is hidden — the "Other" bucket is labeled and its total is shown) while making the actual concentration pattern legible at a glance. It's a small decision, but it's the difference between a chart that looks impressive and a chart that a stakeholder can actually read a decision from.
 
-# 🎯 Business Problem
+## Core Analytical Areas
 
-For distributors like Nassau Candy, high sales volume does not always translate into high profitability.
+- **Product Profitability** — gross profit ranking, margin tracking, revenue-vs-profit comparison, high-revenue/low-margin detection
+- **Division Performance** — division-level margin benchmarking, revenue-profit imbalance
+- **Cost vs. Margin Diagnostics** — cost-heavy product identification, pricing inefficiency detection
+- **Profit Concentration (Pareto)** — 80/20 contribution analysis, dependency risk detection
 
-Some products:
-- generate strong revenue but weak margins,
-- consume disproportionate operational cost,
-- appear successful while reducing overall profitability.
+## Key KPIs
 
-This project helps identify:
-- which products truly drive profit,
-- which divisions underperform financially,
-- where pricing optimization is needed,
-- and which products represent structural margin risk.
-
----
-
-# 📊 Core Analytical Areas
-
-## 📈 Product Profitability Analysis
-
-- Gross profit leaderboard
-- Margin performance tracking
-- Revenue vs profitability comparison
-- High-sales / low-margin detection
-
-## 🏭 Division Performance Analysis
-- Division-level margin benchmarking
-- Revenue-profit imbalance analysis
-- Financial efficiency comparison
-
-## 💰 Cost vs Margin Diagnostics
-- Cost-heavy product identification
-- Margin-risk visualization
-- Pricing inefficiency detection
-
-## 📉 Profit Concentration (Pareto Analysis)
-- 80/20 contribution analysis
-- Revenue dependency detection
-- Profit concentration analysis
-
-## 📱 Responsive Dashboard Experience
-- Mobile view mode
-- Sidebar-based responsive controls
-- Adaptive dashboard layouts
-- Improved accessibility for smaller screens
-
----
-
-# 📌 Key KPIs
-
-| KPI | Description |
+| KPI | Definition |
 |---|---|
 | Gross Margin % | Gross Profit ÷ Sales |
 | Profit per Unit | Gross Profit ÷ Units |
@@ -97,73 +39,26 @@ This project helps identify:
 | Profit Contribution | Product Profit ÷ Total Profit |
 | Margin Volatility | Margin fluctuation over time |
 
----
+## Tech Stack
 
-# 🛠️ Tech Stack
-
-| Category | Technologies |
+| Category | Tools |
 |---|---|
-| Programming Language | Python |
-| Dashboard Framework | Streamlit |
+| Language | Python |
+| Dashboard | Streamlit |
 | Data Processing | Pandas, NumPy |
-| Visualization | Plotly |
-| UI Customization | Custom CSS |
+| Visualization | Plotly, Matplotlib |
 | Deployment | Streamlit Community Cloud |
 
----
+## Dashboard Features
 
-# 🎨 Dashboard Features
+- Interactive filtering (date range, division, product search, margin threshold)
+- Treemaps, scatter plots, Pareto charts, KPI cards, margin trend views
+- Responsive layout with a mobile-friendly sidebar mode
 
-## ✅ Interactive Filtering
-- Date range selector
-- Division filters
-- Product search
-- Margin threshold controls
+## Project Structure
 
-## ✅ Advanced Visual Analytics
-- Treemaps
-- Interactive scatter plots
-- Pareto charts
-- KPI cards
-- Margin trend analysis
-- Comparative performance visuals
-
-## ✅ Premium UI/UX Design
-- Dark modern interface
-- Responsive layout system
-- Interactive hover effects
-- Optimized sidebar experience
-- Mobile-friendly dashboard mode
-
----
-
-# 🧠 Business Insights Generated
-
-The dashboard helps uncover:
-- high-revenue but low-margin products,
-- structurally inefficient divisions,
-- operational cost imbalance,
-- dependency risks,
-- and opportunities for pricing or sourcing optimization.
-
----
-
-# 🏭 Factory & Product Mapping
-
-The project also incorporates:
-- factory coordinates,
-- division-to-factory relationships,
-- and product manufacturing source analysis.
-
-This enables deeper operational understanding across product lines.
-
----
-
-# 📂 Project Structure
-
-```bash
+```
 Nassau-Candy-Analysis-v2/
-│
 ├── dashboard.py
 ├── requirements/
 ├── data/
@@ -172,92 +67,21 @@ Nassau-Candy-Analysis-v2/
 └── README.md
 ```
 
----
-
-# ⚙️ Installation & Setup
-
-## 1️⃣ Clone Repository
+## Run It Locally
 
 ```bash
 git clone https://github.com/Pratham719/Nassau-Candy-Analysis-v2.git
-```
-
-## 2️⃣ Navigate to Project
-
-```bash
 cd Nassau-Candy-Analysis-v2
-```
-
-## 3️⃣ Install Dependencies
-
-```bash
 pip install -r requirements.txt
-```
-
-## 4️⃣ Run Streamlit App
-
-```bash
 streamlit run dashboard.py
 ```
 
----
+## What I'd Do Differently
 
-# 📚 Key Learnings
+Given more time, I'd add a time-series view of the concentration ratio itself — right now the dashboard shows *current* dependency risk, but not whether that risk is growing or shrinking over time. That would turn this from a snapshot into an early-warning signal.
 
-Through this project, I gained hands-on experience in:
-- business intelligence dashboard development,
-- KPI storytelling,
-- profitability analysis,
-- responsive Streamlit UI design,
-- and transforming raw data into actionable insights.
+## About
 
-The project also strengthened my understanding of:
-- financial performance analysis,
-- business-oriented visualization,
-- and user-focused dashboard experience design.
-
----
-
-## 🌟 What Makes This Project Stand Out
-
-📊 Focuses on profitability, not just sales  
-🔗 Combines business + analytics + UI/UX  
-🧭 Designed as a decision-support system  
-🏭 Strong real-world BI application  
-
----
-
-# 👨‍💻 Developed By
-
-### Pratham Rangoonwala
-**Data Analyst Intern**  
-Unified Mentor Limited
-
----
-
-# ⭐ Future Improvements
-
-Potential future enhancements include:
-- predictive profitability forecasting,
-- real-time data integration,
-- advanced geospatial logistics analysis,
-- export/report generation,
-- and AI-driven recommendation systems.
-
----
-
-# 📄 License
-
-This project is intended for educational and portfolio purposes.
-
----
-
-# 🤝 Feedback & Connect
-
-Feedback, suggestions, and improvement ideas are always welcome.
-
-If you'd like to discuss analytics, dashboard design, or data visualization, feel free to connect with me on LinkedIn.
-
-🔗 Let’s Connect on LinkedIn: https://www.linkedin.com/in/pratham-ds/
-
-⭐ If you found this project interesting, feel free to explore the dashboard and live application.
+Built by Pratham Rangoonwala, Data Analyst Intern at Unified Mentor, as an independent portfolio project.
+[LinkedIn](https://www.linkedin.com/in/pratham-ds/)
+ project interesting, feel free to explore the dashboard and live application.
