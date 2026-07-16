@@ -43,11 +43,11 @@ The fix: instead of plotting every product individually, I bucketed any product 
 
 | Category | Tools |
 |---|---|
-| Language | Python |
-| Dashboard | Streamlit |
-| Data Processing | Pandas, NumPy |
-| Visualization | Plotly, Matplotlib |
-| Deployment | Streamlit Community Cloud |
+| Language | ![Python](https://img.shields.io/badge/Python-3776AB?style=flat&logo=python&logoColor=white) |
+| Dashboard | ![Streamlit](https://img.shields.io/badge/Streamlit-FF4B4B?style=flat&logo=streamlit&logoColor=white) |
+| Data Processing | ![Pandas](https://img.shields.io/badge/Pandas-150458?style=flat&logo=pandas&logoColor=white) ![NumPy](https://img.shields.io/badge/NumPy-013243?style=flat&logo=numpy&logoColor=white) |
+| Visualization | ![Plotly](https://img.shields.io/badge/Plotly-3F4F75?style=flat&logo=plotly&logoColor=white) ![Matplotlib](https://img.shields.io/badge/Matplotlib-11557C?style=flat&logo=python&logoColor=white) |
+| Deployment | ![Streamlit Cloud](https://img.shields.io/badge/Streamlit_Cloud-FF4B4B?style=flat&logo=streamlit&logoColor=white) |
 
 ## Dashboard Features
 
@@ -83,5 +83,5 @@ Given more time, I'd add a time-series view of the concentration ratio itself â€
 ## About
 
 Built by Pratham Rangoonwala, Data Analyst Intern at Unified Mentor, as an independent portfolio project.
-[LinkedIn](https://www.linkedin.com/in/pratham-ds/)
- project interesting, feel free to explore the dashboard and live application.
+
+[LinkedIn](https://www.linkedin.com/in/pratham-ds/) Â· [Live Dashboard](https://margin-performance-dashboard.streamlit.app/)
